@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Main Background and Fonts */
+html, body, [class*="css"], .stApp {
+    font-family: 'Inter', sans-serif !important;
+    background-color: #f4f6f9 !important;
+    color: #1f2937 !important;
+    cursor: default;
+}
+
+/* Hide Streamlit Defaults */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Custom Navbar Area (Banking Style) */
+.custom-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(90deg, #0b3b75 0%, #1a4a8a 100%);
+    padding: 14px 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.nav-logo h2 {
+    margin: 0;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+}
+
+.nav-logo span {
+    color: #2aa7a1;
+}
+
+/* Search Input Styling */
+.nav-search input {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    padding: 8px 15px !important;
+    color: white !important;
+    caret-color: white !important;
+    width: 250px;
+}
+
+/* Header & Text */
+h1, h2, h3, h4, h5, h6 {
+    color: #0b3b75 !important;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.subtitle {
+    color: #4b5563 !important;
+    font-size: 1.1em;
+    font-weight: 400;
+}
+
+/* Banking Card Logic for Native Streamlit Blocks */
+[data-testid="stVerticalBlock"] > div > div > [data-testid="stVerticalBlock"],
+.stForm, .card-container {
+    background-color: #ffffff !important;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    margin-bottom: 24px !important;
+    border: 1px solid #e5e7eb;
+}
+
+/* Remove card styling from top-level blocks that shouldn't have cards */
+.hero-section [data-testid="stVerticalBlock"],
+.custom-navbar [data-testid="stVerticalBlock"] {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+/* Hero Section (Banking Banner) */
+.hero-section {
+    background-color: #ffffff;
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-title {
+    font-size: 3rem !important;
+    font-weight: 800 !important;
+    color: #0b3b75 !important;
+    margin-bottom: 12px !important;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #64748b;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+/* Feature Shortcuts */
+.shortcut-card {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.shortcut-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-color: #0b3b75;
+    background-color: #f8fafc;
+}
+
+.shortcut-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: #2aa7a1;
+}
+
+/* Buttons - Comprehensive Targeting */
+.stButton>button, 
+.stDownloadButton>button, 
+.stFormSubmitButton>button,
+[data-testid="stFormSubmitButton"]>button,
+.stFileUploader button {
+    background-color: #0b3b75 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 10px 24px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 48px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    width: auto !important;
+    min-width: 140px;
+}
+
+.stButton>button:hover, 
+.stDownloadButton>button:hover, 
+.stFormSubmitButton>button:hover,
+[data-testid="stFormSubmitButton"]>button:hover,
+.stFileUploader button:hover {
+    background-color: #1a4a8a !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    color: white !important;
+}
+
+.stButton>button:active, 
+.stDownloadButton>button:active, 
+.stFormSubmitButton>button:active {
+    transform: translateY(0);
+}
+
+/* Secondary/Accent Button targeting by data-testid */
+div[data-testid*="btn_upload_home"] button {
+    background-color: #2aa7a1 !important;
+}
+
+div[data-testid*="btn_upload_home"] button:hover {
+    background-color: #238c87 !important;
+}
+
+/* File Uploader Dropzone */
+[data-testid="stFileUploader"] section {
+    background-color: #f8fafc !important;
+    border: 2px dashed #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 2rem !important;
+    color: #475569 !important;
+}
+
+[data-testid="stFileUploader"] section:hover {
+    border-color: #0b3b75 !important;
+    background-color: #f1f5f9 !important;
+}
+
+[data-testid="stFileUploader"] [data-testid="stMarkdownContainer"] p {
+    color: #1e293b !important;
+    font-weight: 500 !important;
+}
+
+/* Checkbox Styling (Login/Signup/Forms) */
+[data-baseweb="checkbox"] div {
+    background-color: transparent !important;
+}
+
+[data-baseweb="checkbox"] > div:first-child {
+    border: 2px solid #d1d5db !important;
+    background-color: transparent !important;
+    border-radius: 4px !important;
+}
+
+[data-baseweb="checkbox"][aria-checked="true"] > div:first-child {
+    background-color: #0b3b75 !important;
+    border-color: #0b3b75 !important;
+}
+
+/* Ensure label text is legible */
+[data-testid="stCheckbox"] label p {
+    color: #4b5563 !important;
+    font-weight: 500 !important;
+}
+
+/* Inputs & Cursors */
+.stTextInput>div>div>input, 
+.stTextArea>div>div>textarea,
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="base-input"] input {
+    border-radius: 6px !important;
+    border: 1px solid #d1d5db !important;
+    background-color: #ffffff !important;
+    color: #1f2937 !important;
+    caret-color: #0b3b75 !important;
+    cursor: text !important;
+    transition: all 0.2s;
+}
+
+/* Ensure the caret and text properties are strictly enforced */
+[data-baseweb="input"] *, [data-baseweb="textarea"] * {
+    cursor: text !important;
+    caret-color: #0b3b75 !important;
+}
+
+.stTextInput>div>div>input:focus, .stTextArea>div>div>textarea:focus {
+    border-color: #0b3b75 !important;
+    box-shadow: 0 0 0 1px #0b3b75 !important;
+    background-color: #fcfcfc !important;
+}
+
+/* High Contrast Placeholders */
+::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* Browser-specific overrides */
+::-webkit-input-placeholder { color: #94a3b8 !important; opacity: 1 !important; }
+::-moz-placeholder { color: #94a3b8 !important; opacity: 1 !important; }
+:-ms-input-placeholder { color: #94a3b8 !important; opacity: 1 !important; }
+
+/* Option Menu Styling */
+div[data-testid="stHorizontalBlock"] > div > div > ul {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 0 60px !important;
+}
+
+/* Metrics Styling */
+[data-testid="stMetricValue"] {
+    color: #0b3b75 !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #6b7280 !important;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f9fafb;
+    color: #4b5563;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f3f4f6;
+}

@@ -1,0 +1,14 @@
+streamlit
+pdfplumber
+requests
+pandas
+reportlab
+plotly
+PyPDF2
+pytesseract
+pdf2image
+textblob
+duckduckgo-search
+google-generativeai
+python-dotenv
+streamlit-option-menu
